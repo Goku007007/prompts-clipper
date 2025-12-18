@@ -1,4 +1,4 @@
-# 📋 Prompts Clipper
+# Prompts Clipper
 
 A sleek Chrome extension for saving, managing, and instantly copying your LLM prompts to clipboard.
 
@@ -8,7 +8,7 @@ A sleek Chrome extension for saving, managing, and instantly copying your LLM pr
 
 ---
 
-## 🎯 Purpose
+## Purpose
 
 Stop retyping the same prompts! **Prompts Clipper** lets you:
 
@@ -21,20 +21,20 @@ Perfect for developers, writers, and anyone who uses ChatGPT, Claude, Gemini, or
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Description |
 |---------|-------------|
-| 📝 **Add Prompts** | Create prompts with custom titles like "Email Finder", "Code Review" |
-| 📋 **One-Click Copy** | Copy any prompt to clipboard instantly |
-| ✏️ **Edit Anytime** | Modify your prompts whenever needed |
-| 🗑️ **Delete** | Remove prompts you no longer need |
-| 💾 **Auto-Save** | All prompts persist in Chrome's local storage |
-| 🌙 **Dark Mode** | Automatic dark theme support |
+| **Add Prompts** | Create prompts with custom titles like "Email Finder", "Code Review" |
+| **One-Click Copy** | Copy any prompt to clipboard instantly |
+| **Edit Anytime** | Modify your prompts whenever needed |
+| **Delete** | Remove prompts you no longer need |
+| **Auto-Save** | All prompts persist in Chrome's local storage |
+| **Dark Mode** | Automatic dark theme support |
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |------------|---------|
@@ -46,7 +46,7 @@ Perfect for developers, writers, and anyone who uses ChatGPT, Claude, Gemini, or
 
 ---
 
-## 📦 Installation
+## Installation
 
 ### From Source (Developer Mode)
 
@@ -69,12 +69,12 @@ Perfect for developers, writers, and anyone who uses ChatGPT, Claude, Gemini, or
 
 ---
 
-## 🚀 How to Use
+## How to Use
 
 ### Adding a New Prompt
 
 1. Click the **Prompts Clipper** icon in your Chrome toolbar
-2. Click the **"+ Add Prompt"** button
+2. Click the **"+ Add"** button
 3. Enter a **title** (e.g., "Email Finder", "Bug Report Template")
 4. Paste or type your **prompt content**
 5. Click **Save**
@@ -82,24 +82,24 @@ Perfect for developers, writers, and anyone who uses ChatGPT, Claude, Gemini, or
 ### Copying a Prompt
 
 1. Find your prompt in the list
-2. Click the **📋 Copy** button
+2. Click the **Copy** button
 3. The prompt is now in your clipboard!
 4. Paste it anywhere (Ctrl/Cmd + V)
 
 ### Editing a Prompt
 
-1. Click the **✏️ Edit** button on any prompt
+1. Click the **Edit** button on any prompt
 2. Modify the title or content
 3. Click **Save** to update
 
 ### Deleting a Prompt
 
-1. Click the **🗑️ Delete** button on any prompt
+1. Click the **Del** button on any prompt
 2. The prompt is removed immediately
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 prompts-clipper/
@@ -117,7 +117,7 @@ prompts-clipper/
 
 ---
 
-## 🔒 Permissions
+## Permissions
 
 This extension requests minimal permissions:
 
@@ -130,7 +130,7 @@ This extension requests minimal permissions:
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Feel free to:
 
@@ -142,20 +142,13 @@ Contributions are welcome! Feel free to:
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🙏 Acknowledgments
-
-- Built with ❤️ for the AI community
-- Inspired by the need to stop retyping prompts every single day
-
----
-
-## 📞 Contact
+## Contact
 
 **Gokul Nandakumar**
 
@@ -163,4 +156,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-*If you find this useful, give it a ⭐ on GitHub!*
+*If you find this useful, give it a star on GitHub!*

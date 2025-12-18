@@ -67,10 +67,10 @@ function savePromptsToStorage() {
 // ===== Render Functions =====
 function renderPrompts(searchQuery = '') {
   const filteredPrompts = searchQuery
-    ? prompts.filter(p => 
-        p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.content.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+    ? prompts.filter(p =>
+      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      p.content.toLowerCase().includes(searchQuery.toLowerCase())
+    )
     : prompts;
 
   if (filteredPrompts.length === 0) {
@@ -80,20 +80,20 @@ function renderPrompts(searchQuery = '') {
   }
 
   emptyState.classList.remove('visible');
-  
+
   promptsList.innerHTML = filteredPrompts.map(prompt => `
     <div class="prompt-card" data-id="${prompt.id}">
       <div class="prompt-header">
         <span class="prompt-title">${escapeHtml(prompt.title)}</span>
         <div class="prompt-actions">
           <button class="btn-icon btn-copy" onclick="copyPrompt('${prompt.id}')" title="Copy to clipboard">
-            📋
+            Copy
           </button>
           <button class="btn-icon btn-edit" onclick="editPrompt('${prompt.id}')" title="Edit">
-            ✏️
+            Edit
           </button>
           <button class="btn-icon btn-delete" onclick="deletePrompt('${prompt.id}')" title="Delete">
-            🗑️
+            Del
           </button>
         </div>
       </div>
@@ -105,7 +105,7 @@ function renderPrompts(searchQuery = '') {
 // ===== Modal Functions =====
 function openModal(id = null) {
   editingId = id;
-  
+
   if (id) {
     const prompt = prompts.find(p => p.id === id);
     if (prompt) {
@@ -118,7 +118,7 @@ function openModal(id = null) {
     promptNameInput.value = '';
     promptContentInput.value = '';
   }
-  
+
   modalOverlay.classList.add('visible');
   promptNameInput.focus();
 }
@@ -134,19 +134,19 @@ function closeModal() {
 function savePrompt() {
   const title = promptNameInput.value.trim();
   const content = promptContentInput.value.trim();
-  
+
   if (!title) {
     promptNameInput.focus();
     showToast('Please enter a title');
     return;
   }
-  
+
   if (!content) {
     promptContentInput.focus();
     showToast('Please enter prompt content');
     return;
   }
-  
+
   if (editingId) {
     // Update existing prompt
     const index = prompts.findIndex(p => p.id === editingId);
@@ -171,7 +171,7 @@ function savePrompt() {
     prompts.unshift(newPrompt);
     showToast('Prompt saved!');
   }
-  
+
   savePromptsToStorage();
   renderPrompts(searchInput.value);
   closeModal();
@@ -191,20 +191,20 @@ function deletePrompt(id) {
 function copyPrompt(id) {
   const prompt = prompts.find(p => p.id === id);
   if (!prompt) return;
-  
+
   navigator.clipboard.writeText(prompt.content).then(() => {
     // Visual feedback
     const btn = document.querySelector(`.prompt-card[data-id="${id}"] .btn-copy`);
     if (btn) {
       btn.classList.add('copied');
-      btn.textContent = '✓';
-      
+      btn.textContent = 'Done';
+
       setTimeout(() => {
         btn.classList.remove('copied');
-        btn.textContent = '📋';
+        btn.textContent = 'Copy';
       }, 1500);
     }
-    
+
     showToast('Copied to clipboard!');
   }).catch(err => {
     console.error('Failed to copy:', err);
@@ -229,18 +229,18 @@ function showToast(message) {
   if (existingToast) {
     existingToast.remove();
   }
-  
+
   // Create new toast
   const toast = document.createElement('div');
   toast.className = 'toast';
   toast.textContent = message;
   document.body.appendChild(toast);
-  
+
   // Trigger animation
   requestAnimationFrame(() => {
     toast.classList.add('visible');
   });
-  
+
   // Auto-hide
   setTimeout(() => {
     toast.classList.remove('visible');

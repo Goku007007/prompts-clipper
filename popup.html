@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prompts Clipper</title>
   <link rel="stylesheet" href="popup.css">
 </head>
+
 <body>
   <div class="container">
     <!-- Header -->
     <header class="header">
       <div class="logo">
-        <span class="logo-icon">📋</span>
         <h1>Prompts Clipper</h1>
       </div>
       <button class="btn-add" id="addPromptBtn">
@@ -32,7 +33,6 @@
 
     <!-- Empty State -->
     <div class="empty-state" id="emptyState">
-      <span class="empty-icon">📝</span>
       <p>No prompts yet</p>
       <p class="empty-hint">Click "+ Add" to create your first prompt</p>
     </div>
@@ -51,7 +51,8 @@
           </div>
           <div class="form-group">
             <label for="promptContent">Prompt</label>
-            <textarea id="promptContent" placeholder="Paste or type your prompt here..." class="textarea-field"></textarea>
+            <textarea id="promptContent" placeholder="Paste or type your prompt here..."
+              class="textarea-field"></textarea>
           </div>
         </div>
         <div class="modal-footer">
@@ -64,4 +65,5 @@
 
   <script src="popup.js"></script>
 </body>
+
 </html>
