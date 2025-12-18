@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompts Clipper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">📋</span>
+        <h1>Prompts Clipper</h1>
+      </div>
+      <button class="btn-add" id="addPromptBtn">
+        <span class="plus-icon">+</span>
+        Add
+      </button>
+    </header>
+
+    <!-- Search (optional enhancement) -->
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search prompts..." class="search-input">
+    </div>
+
+    <!-- Prompts List -->
+    <div class="prompts-list" id="promptsList">
+      <!-- Prompts will be dynamically inserted here -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">
+      <span class="empty-icon">📝</span>
+      <p>No prompts yet</p>
+      <p class="empty-hint">Click "+ Add" to create your first prompt</p>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add New Prompt</h2>
+          <button class="btn-close" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="promptName">Title</label>
+            <input type="text" id="promptName" placeholder="e.g., Email Finder" class="input-field">
+          </div>
+          <div class="form-group">
+            <label for="promptContent">Prompt</label>
+            <textarea id="promptContent" placeholder="Paste or type your prompt here..." class="textarea-field"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" id="cancelBtn">Cancel</button>
+          <button class="btn-save" id="saveBtn">Save Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
