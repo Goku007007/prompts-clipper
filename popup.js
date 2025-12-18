@@ -50,6 +50,25 @@ function setupEventListeners() {
       savePrompt();
     }
   });
+
+  // Event delegation for prompt cards
+  promptsList.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+
+    const card = btn.closest('.prompt-card');
+    if (!card) return;
+
+    const id = card.dataset.id;
+
+    if (btn.classList.contains('btn-copy')) {
+      copyPrompt(id, btn);
+    } else if (btn.classList.contains('btn-edit')) {
+      editPrompt(id);
+    } else if (btn.classList.contains('btn-delete')) {
+      deletePrompt(id);
+    }
+  });
 }
 
 // ===== Storage Functions =====
@@ -83,21 +102,12 @@ function renderPrompts(searchQuery = '') {
 
   promptsList.innerHTML = filteredPrompts.map(prompt => `
     <div class="prompt-card" data-id="${prompt.id}">
-      <div class="prompt-header">
-        <span class="prompt-title">${escapeHtml(prompt.title)}</span>
-        <div class="prompt-actions">
-          <button class="btn-icon btn-copy" onclick="copyPrompt('${prompt.id}')" title="Copy to clipboard">
-            Copy
-          </button>
-          <button class="btn-icon btn-edit" onclick="editPrompt('${prompt.id}')" title="Edit">
-            Edit
-          </button>
-          <button class="btn-icon btn-delete" onclick="deletePrompt('${prompt.id}')" title="Delete">
-            Del
-          </button>
-        </div>
+      <span class="prompt-title">${escapeHtml(prompt.title)}</span>
+      <div class="prompt-actions">
+        <button class="btn-action btn-copy" title="Copy to clipboard">Copy</button>
+        <button class="btn-action btn-edit" title="Edit">Edit</button>
+        <button class="btn-action btn-delete" title="Delete">Del</button>
       </div>
-      <div class="prompt-preview">${escapeHtml(prompt.content)}</div>
     </div>
   `).join('');
 }
@@ -158,7 +168,7 @@ function savePrompt() {
         updatedAt: Date.now()
       };
     }
-    showToast('Prompt updated!');
+    showToast('Prompt updated');
   } else {
     // Create new prompt
     const newPrompt = {
@@ -169,7 +179,7 @@ function savePrompt() {
       updatedAt: Date.now()
     };
     prompts.unshift(newPrompt);
-    showToast('Prompt saved!');
+    showToast('Prompt saved');
   }
 
   savePromptsToStorage();
@@ -188,16 +198,15 @@ function deletePrompt(id) {
   showToast('Prompt deleted');
 }
 
-function copyPrompt(id) {
+function copyPrompt(id, btn) {
   const prompt = prompts.find(p => p.id === id);
   if (!prompt) return;
 
   navigator.clipboard.writeText(prompt.content).then(() => {
     // Visual feedback
-    const btn = document.querySelector(`.prompt-card[data-id="${id}"] .btn-copy`);
     if (btn) {
       btn.classList.add('copied');
-      btn.textContent = 'Done';
+      btn.textContent = 'Copied!';
 
       setTimeout(() => {
         btn.classList.remove('copied');
@@ -205,7 +214,7 @@ function copyPrompt(id) {
       }, 1500);
     }
 
-    showToast('Copied to clipboard!');
+    showToast('Copied to clipboard');
   }).catch(err => {
     console.error('Failed to copy:', err);
     showToast('Failed to copy');
